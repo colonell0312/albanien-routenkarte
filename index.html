@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dc9b597866c6eb51306451cf3e484cd2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_dc9b597866c6eb51306451cf3e484cd2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_dc9b597866c6eb51306451cf3e484cd2 = L.map(
+                "map_dc9b597866c6eb51306451cf3e484cd2",
+                {
+                    center: [40.8, 20.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+
+            
+
+        
+    
+            var tile_layer_c42cd62ae0e1e25e76562b065c850eae = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c42cd62ae0e1e25e76562b065c850eae.addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+        
+    
+            var tile_layer_e19cc8a3f1de9488b18216d4ef020e38 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e19cc8a3f1de9488b18216d4ef020e38.addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+        
+    
+            var feature_group_e6f4b79a7e0847fd66ecb57c4ed535df = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_04dc57fa9a19f72bbf1062635402c0ef = L.polyline(
+                [[48.2082, 16.3738], [41.3275, 19.8187], [41.1125, 20.0822], [40.9025, 20.6525], [40.6186, 20.7808], [40.7058, 19.9522], [40.0758, 20.1389], [39.7467, 20.0203], [39.7683, 20.0008], [39.8756, 20.0056], [40.1014, 19.7447], [40.4667, 19.4833], [41.3231, 19.4414], [41.3275, 19.8187], [48.2082, 16.3738]],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2563eb", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_e6f4b79a7e0847fd66ecb57c4ed535df);
+        
+    
+            poly_line_04dc57fa9a19f72bbf1062635402c0ef.bindTooltip(
+                `<div>
+                     Reiseroute
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_a725dff861c0324057e37a1557eabb4b = L.marker(
+                [48.2082, 16.3738],
+                {
+}
+            ).addTo(feature_group_e6f4b79a7e0847fd66ecb57c4ed535df);
+        
+    
+            var icon_dd05d968c8a85303f838e6aba54436a1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1c3cfa1d4dc0ee22cba4e74141194b21 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2bc233d55e8d7269ea94ab27bec7bffb = $(`<div id="html_2bc233d55e8d7269ea94ab27bec7bffb" style="width: 100.0%; height: 100.0%;">Start: Wien</div>`)[0];
+                popup_1c3cfa1d4dc0ee22cba4e74141194b21.setContent(html_2bc233d55e8d7269ea94ab27bec7bffb);
+            
+        
+
+        marker_a725dff861c0324057e37a1557eabb4b.bindPopup(popup_1c3cfa1d4dc0ee22cba4e74141194b21)
+        ;
+
+        
+    
+    
+            marker_a725dff861c0324057e37a1557eabb4b.bindTooltip(
+                `<div>
+                     Start
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a725dff861c0324057e37a1557eabb4b.setIcon(icon_dd05d968c8a85303f838e6aba54436a1);
+            
+    
+            var marker_e18ea323b2cf9cd8d9a93d8d12bf8fa8 = L.marker(
+                [48.2082, 16.3738],
+                {
+}
+            ).addTo(feature_group_e6f4b79a7e0847fd66ecb57c4ed535df);
+        
+    
+            var icon_e5a19bdeecb81a4f3bef65db69eabbf4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "stop",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2451713b15f4e976e6ef923aa39d605f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_097e43a6b5c6aed020e36abd2036edc8 = $(`<div id="html_097e43a6b5c6aed020e36abd2036edc8" style="width: 100.0%; height: 100.0%;">Ende: Wien</div>`)[0];
+                popup_2451713b15f4e976e6ef923aa39d605f.setContent(html_097e43a6b5c6aed020e36abd2036edc8);
+            
+        
+
+        marker_e18ea323b2cf9cd8d9a93d8d12bf8fa8.bindPopup(popup_2451713b15f4e976e6ef923aa39d605f)
+        ;
+
+        
+    
+    
+            marker_e18ea323b2cf9cd8d9a93d8d12bf8fa8.bindTooltip(
+                `<div>
+                     Ende
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e18ea323b2cf9cd8d9a93d8d12bf8fa8.setIcon(icon_e5a19bdeecb81a4f3bef65db69eabbf4);
+            
+    
+            feature_group_e6f4b79a7e0847fd66ecb57c4ed535df.addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+        
+    
+            var feature_group_54a51e3eae716a483049ddac0635f996 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_c82e2c5b2136bf417e4a644c487dffe7 = L.marker(
+                [48.2082, 16.3738],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_ecda13420936bd130b494e4ed6064b13 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_207abdffa1b2bc5ab910946365f04eee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b7c3f7dcbf4f0332afef2267f429ce9 = $(`<div id="html_4b7c3f7dcbf4f0332afef2267f429ce9" style="width: 100.0%; height: 100.0%;"><b>Wien</b><br>Ort<br>Start / Ziel</div>`)[0];
+                popup_207abdffa1b2bc5ab910946365f04eee.setContent(html_4b7c3f7dcbf4f0332afef2267f429ce9);
+            
+        
+
+        marker_c82e2c5b2136bf417e4a644c487dffe7.bindPopup(popup_207abdffa1b2bc5ab910946365f04eee)
+        ;
+
+        
+    
+    
+            marker_c82e2c5b2136bf417e4a644c487dffe7.bindTooltip(
+                `<div>
+                     Wien
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c82e2c5b2136bf417e4a644c487dffe7.setIcon(icon_ecda13420936bd130b494e4ed6064b13);
+            
+    
+            var marker_2cae983967ee98b2a570a5aad92c98b3 = L.marker(
+                [41.3275, 19.8187],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_5039bc35461b484b5cffaf89784a2e00 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1abfe48a42c79bd57a90eadd83ccaf35 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d218d6b2b71856de3d8e77f5b76e6291 = $(`<div id="html_d218d6b2b71856de3d8e77f5b76e6291" style="width: 100.0%; height: 100.0%;"><b>Tirana</b><br>Ort<br>Hauptstadt Albaniens</div>`)[0];
+                popup_1abfe48a42c79bd57a90eadd83ccaf35.setContent(html_d218d6b2b71856de3d8e77f5b76e6291);
+            
+        
+
+        marker_2cae983967ee98b2a570a5aad92c98b3.bindPopup(popup_1abfe48a42c79bd57a90eadd83ccaf35)
+        ;
+
+        
+    
+    
+            marker_2cae983967ee98b2a570a5aad92c98b3.bindTooltip(
+                `<div>
+                     Tirana
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2cae983967ee98b2a570a5aad92c98b3.setIcon(icon_5039bc35461b484b5cffaf89784a2e00);
+            
+    
+            var marker_1e5abc50fba3523fe63d80a1e73ed087 = L.marker(
+                [41.1125, 20.0822],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_8933672bf8facaab7ed9cd5fdf381866 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_97095b95f1047b29b0219182b6e34696 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f66bbc3b53ef625eba16f1c54502eb76 = $(`<div id="html_f66bbc3b53ef625eba16f1c54502eb76" style="width: 100.0%; height: 100.0%;"><b>Elbasan</b><br>Ort<br>Zwischenstopp Richtung Südosten</div>`)[0];
+                popup_97095b95f1047b29b0219182b6e34696.setContent(html_f66bbc3b53ef625eba16f1c54502eb76);
+            
+        
+
+        marker_1e5abc50fba3523fe63d80a1e73ed087.bindPopup(popup_97095b95f1047b29b0219182b6e34696)
+        ;
+
+        
+    
+    
+            marker_1e5abc50fba3523fe63d80a1e73ed087.bindTooltip(
+                `<div>
+                     Elbasan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1e5abc50fba3523fe63d80a1e73ed087.setIcon(icon_8933672bf8facaab7ed9cd5fdf381866);
+            
+    
+            var marker_f99e0c92ed90378f26bd3ab3b5008ea4 = L.marker(
+                [40.9025, 20.6525],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_0418798e93ae5934b3c88c0fe53a5ba5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_473fe1489eb4db5d1104312b9ef54e8e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d6fc17fb465719821d2dd5e6e88bd98b = $(`<div id="html_d6fc17fb465719821d2dd5e6e88bd98b" style="width: 100.0%; height: 100.0%;"><b>Pogradec</b><br>Ort<br>Am Ohridsee</div>`)[0];
+                popup_473fe1489eb4db5d1104312b9ef54e8e.setContent(html_d6fc17fb465719821d2dd5e6e88bd98b);
+            
+        
+
+        marker_f99e0c92ed90378f26bd3ab3b5008ea4.bindPopup(popup_473fe1489eb4db5d1104312b9ef54e8e)
+        ;
+
+        
+    
+    
+            marker_f99e0c92ed90378f26bd3ab3b5008ea4.bindTooltip(
+                `<div>
+                     Pogradec
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f99e0c92ed90378f26bd3ab3b5008ea4.setIcon(icon_0418798e93ae5934b3c88c0fe53a5ba5);
+            
+    
+            var marker_0e637bbe6b0206ff6977c5e9c8b065a7 = L.marker(
+                [40.6186, 20.7808],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_9d82a82c1455761731411bc6819b7bd1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1541ac74e584b7bf9c3ef3634bab5190 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b17570f798424a319655700eb01d473 = $(`<div id="html_5b17570f798424a319655700eb01d473" style="width: 100.0%; height: 100.0%;"><b>Korca</b><br>Ort<br>Übernachtungsort</div>`)[0];
+                popup_1541ac74e584b7bf9c3ef3634bab5190.setContent(html_5b17570f798424a319655700eb01d473);
+            
+        
+
+        marker_0e637bbe6b0206ff6977c5e9c8b065a7.bindPopup(popup_1541ac74e584b7bf9c3ef3634bab5190)
+        ;
+
+        
+    
+    
+            marker_0e637bbe6b0206ff6977c5e9c8b065a7.bindTooltip(
+                `<div>
+                     Korca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0e637bbe6b0206ff6977c5e9c8b065a7.setIcon(icon_9d82a82c1455761731411bc6819b7bd1);
+            
+    
+            var marker_3f20de15ed3425556bf2f2e479e9cfe8 = L.marker(
+                [40.7058, 19.9522],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_9dd8ddeef3198156626184a05068648f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc7c490f601de3fdcb7bccab5fa52976 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_037327a02e4bf655dba12f07e230dfb7 = $(`<div id="html_037327a02e4bf655dba12f07e230dfb7" style="width: 100.0%; height: 100.0%;"><b>Berat</b><br>Ort<br>UNESCO-Stadt</div>`)[0];
+                popup_dc7c490f601de3fdcb7bccab5fa52976.setContent(html_037327a02e4bf655dba12f07e230dfb7);
+            
+        
+
+        marker_3f20de15ed3425556bf2f2e479e9cfe8.bindPopup(popup_dc7c490f601de3fdcb7bccab5fa52976)
+        ;
+
+        
+    
+    
+            marker_3f20de15ed3425556bf2f2e479e9cfe8.bindTooltip(
+                `<div>
+                     Berat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3f20de15ed3425556bf2f2e479e9cfe8.setIcon(icon_9dd8ddeef3198156626184a05068648f);
+            
+    
+            var marker_2db72ef43874804468850202fe1bdde5 = L.marker(
+                [40.0758, 20.1389],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_c685779d8268a7a6411b9090509fe8eb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af4383dce56f8f1efc496395eae36c87 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f991436e4492effd0fd49f17de582926 = $(`<div id="html_f991436e4492effd0fd49f17de582926" style="width: 100.0%; height: 100.0%;"><b>Gjirokastra</b><br>Ort<br>UNESCO-Stadt</div>`)[0];
+                popup_af4383dce56f8f1efc496395eae36c87.setContent(html_f991436e4492effd0fd49f17de582926);
+            
+        
+
+        marker_2db72ef43874804468850202fe1bdde5.bindPopup(popup_af4383dce56f8f1efc496395eae36c87)
+        ;
+
+        
+    
+    
+            marker_2db72ef43874804468850202fe1bdde5.bindTooltip(
+                `<div>
+                     Gjirokastra
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2db72ef43874804468850202fe1bdde5.setIcon(icon_c685779d8268a7a6411b9090509fe8eb);
+            
+    
+            var marker_e9e8f3cec5f5412269f50f38f5a4c1cd = L.marker(
+                [39.7467, 20.0203],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_180451ba2b0c323196003b99f3f5146e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_261170c1a4057401f4cf776183c9dcd8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afa65afc2c7ed6838b341dbbcdc5c12f = $(`<div id="html_afa65afc2c7ed6838b341dbbcdc5c12f" style="width: 100.0%; height: 100.0%;"><b>Butrint</b><br>Ort<br>Archäologische Stätte</div>`)[0];
+                popup_261170c1a4057401f4cf776183c9dcd8.setContent(html_afa65afc2c7ed6838b341dbbcdc5c12f);
+            
+        
+
+        marker_e9e8f3cec5f5412269f50f38f5a4c1cd.bindPopup(popup_261170c1a4057401f4cf776183c9dcd8)
+        ;
+
+        
+    
+    
+            marker_e9e8f3cec5f5412269f50f38f5a4c1cd.bindTooltip(
+                `<div>
+                     Butrint
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e9e8f3cec5f5412269f50f38f5a4c1cd.setIcon(icon_180451ba2b0c323196003b99f3f5146e);
+            
+    
+            var marker_cd9c67f38825b275d3ae584e8bbb85d5 = L.marker(
+                [39.7683, 20.0008],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_2461af1618c347f65b2cdd0898469d04 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0c55bb3b27f2b810ad42dceabbbb91fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59fb288742a13e8c098ee8e0acab8305 = $(`<div id="html_59fb288742a13e8c098ee8e0acab8305" style="width: 100.0%; height: 100.0%;"><b>Ksamil</b><br>Ort<br>Küstenort</div>`)[0];
+                popup_0c55bb3b27f2b810ad42dceabbbb91fe.setContent(html_59fb288742a13e8c098ee8e0acab8305);
+            
+        
+
+        marker_cd9c67f38825b275d3ae584e8bbb85d5.bindPopup(popup_0c55bb3b27f2b810ad42dceabbbb91fe)
+        ;
+
+        
+    
+    
+            marker_cd9c67f38825b275d3ae584e8bbb85d5.bindTooltip(
+                `<div>
+                     Ksamil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cd9c67f38825b275d3ae584e8bbb85d5.setIcon(icon_2461af1618c347f65b2cdd0898469d04);
+            
+    
+            var marker_37c66dbac74188981efde732544b5719 = L.marker(
+                [39.8756, 20.0056],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_adc71f1a462b7ef3960b9620ed5429a2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_59817a4a3b4d5a205e59fdef9ac7df2c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_629d404c750015d28227d02f77eff4f4 = $(`<div id="html_629d404c750015d28227d02f77eff4f4" style="width: 100.0%; height: 100.0%;"><b>Saranda</b><br>Ort<br>Küstenstadt</div>`)[0];
+                popup_59817a4a3b4d5a205e59fdef9ac7df2c.setContent(html_629d404c750015d28227d02f77eff4f4);
+            
+        
+
+        marker_37c66dbac74188981efde732544b5719.bindPopup(popup_59817a4a3b4d5a205e59fdef9ac7df2c)
+        ;
+
+        
+    
+    
+            marker_37c66dbac74188981efde732544b5719.bindTooltip(
+                `<div>
+                     Saranda
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_37c66dbac74188981efde732544b5719.setIcon(icon_adc71f1a462b7ef3960b9620ed5429a2);
+            
+    
+            var marker_daeb2e385024926dbab6944ae797e497 = L.marker(
+                [40.1014, 19.7447],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_0b33b80f1eb91c204f8c6bda141745f6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2fb5851030c8900e70cbd667387959da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f1699ed37835768a23e53ccc613fffee = $(`<div id="html_f1699ed37835768a23e53ccc613fffee" style="width: 100.0%; height: 100.0%;"><b>Himare</b><br>Ort<br>Küstenort</div>`)[0];
+                popup_2fb5851030c8900e70cbd667387959da.setContent(html_f1699ed37835768a23e53ccc613fffee);
+            
+        
+
+        marker_daeb2e385024926dbab6944ae797e497.bindPopup(popup_2fb5851030c8900e70cbd667387959da)
+        ;
+
+        
+    
+    
+            marker_daeb2e385024926dbab6944ae797e497.bindTooltip(
+                `<div>
+                     Himare
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_daeb2e385024926dbab6944ae797e497.setIcon(icon_0b33b80f1eb91c204f8c6bda141745f6);
+            
+    
+            var marker_836f58f94fa98b91d3eface3456aa14d = L.marker(
+                [40.4667, 19.4833],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_a31b4fcf312fabc9b7a8ce18565c8a04 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d59fd2cd0c4b51ed25fa0e330aaf7167 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b04cf9fd43f958ba1209c85a2c4dd3cf = $(`<div id="html_b04cf9fd43f958ba1209c85a2c4dd3cf" style="width: 100.0%; height: 100.0%;"><b>Vlore</b><br>Ort<br>Küstenstadt</div>`)[0];
+                popup_d59fd2cd0c4b51ed25fa0e330aaf7167.setContent(html_b04cf9fd43f958ba1209c85a2c4dd3cf);
+            
+        
+
+        marker_836f58f94fa98b91d3eface3456aa14d.bindPopup(popup_d59fd2cd0c4b51ed25fa0e330aaf7167)
+        ;
+
+        
+    
+    
+            marker_836f58f94fa98b91d3eface3456aa14d.bindTooltip(
+                `<div>
+                     Vlore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_836f58f94fa98b91d3eface3456aa14d.setIcon(icon_a31b4fcf312fabc9b7a8ce18565c8a04);
+            
+    
+            var marker_9cba3588befce7887d734e800a7bfaa0 = L.marker(
+                [41.3231, 19.4414],
+                {
+}
+            ).addTo(feature_group_54a51e3eae716a483049ddac0635f996);
+        
+    
+            var icon_674802a82cb8f96a260e0517e5f9d131 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_733bc18f36db9dc391246f461c6f205a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_164b5a9a70bdccb8f47ac1ffa866a9dc = $(`<div id="html_164b5a9a70bdccb8f47ac1ffa866a9dc" style="width: 100.0%; height: 100.0%;"><b>Durres</b><br>Ort<br>Küstenstadt</div>`)[0];
+                popup_733bc18f36db9dc391246f461c6f205a.setContent(html_164b5a9a70bdccb8f47ac1ffa866a9dc);
+            
+        
+
+        marker_9cba3588befce7887d734e800a7bfaa0.bindPopup(popup_733bc18f36db9dc391246f461c6f205a)
+        ;
+
+        
+    
+    
+            marker_9cba3588befce7887d734e800a7bfaa0.bindTooltip(
+                `<div>
+                     Durres
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9cba3588befce7887d734e800a7bfaa0.setIcon(icon_674802a82cb8f96a260e0517e5f9d131);
+            
+    
+            feature_group_54a51e3eae716a483049ddac0635f996.addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+        
+    
+            var feature_group_fb7c753a51999078589bb3be02cd6d29 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_a1ff95e5913ddff0878f33fa4e252b10 = L.marker(
+                [41.3495, 19.7606],
+                {
+}
+            ).addTo(feature_group_fb7c753a51999078589bb3be02cd6d29);
+        
+    
+            var icon_09d28cfa41c26699f06add2672ade6a5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4f03ce0fa0d463d3e33c50d796e143e3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e09e1751eb768faeec84ecca5d2f377a = $(`<div id="html_e09e1751eb768faeec84ecca5d2f377a" style="width: 100.0%; height: 100.0%;"><b>Te Stela Hotel</b><br>Hotel<br>Tirana</div>`)[0];
+                popup_4f03ce0fa0d463d3e33c50d796e143e3.setContent(html_e09e1751eb768faeec84ecca5d2f377a);
+            
+        
+
+        marker_a1ff95e5913ddff0878f33fa4e252b10.bindPopup(popup_4f03ce0fa0d463d3e33c50d796e143e3)
+        ;
+
+        
+    
+    
+            marker_a1ff95e5913ddff0878f33fa4e252b10.bindTooltip(
+                `<div>
+                     Te Stela Hotel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a1ff95e5913ddff0878f33fa4e252b10.setIcon(icon_09d28cfa41c26699f06add2672ade6a5);
+            
+    
+            var marker_3936dd26df10796b793a55e7e330a101 = L.marker(
+                [40.6215, 20.7775],
+                {
+}
+            ).addTo(feature_group_fb7c753a51999078589bb3be02cd6d29);
+        
+    
+            var icon_d4dbdff82001b20cc1bfb277256b9f59 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4144a8ae896ece9aabc0e0e952f3d049 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7131db067ebf1f8beed10511190c4ed = $(`<div id="html_d7131db067ebf1f8beed10511190c4ed" style="width: 100.0%; height: 100.0%;"><b>Bocca Hotel</b><br>Hotel<br>Korca</div>`)[0];
+                popup_4144a8ae896ece9aabc0e0e952f3d049.setContent(html_d7131db067ebf1f8beed10511190c4ed);
+            
+        
+
+        marker_3936dd26df10796b793a55e7e330a101.bindPopup(popup_4144a8ae896ece9aabc0e0e952f3d049)
+        ;
+
+        
+    
+    
+            marker_3936dd26df10796b793a55e7e330a101.bindTooltip(
+                `<div>
+                     Bocca Hotel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3936dd26df10796b793a55e7e330a101.setIcon(icon_d4dbdff82001b20cc1bfb277256b9f59);
+            
+    
+            var marker_271be5f8270a78e804179f68c586541e = L.marker(
+                [40.7036, 19.9585],
+                {
+}
+            ).addTo(feature_group_fb7c753a51999078589bb3be02cd6d29);
+        
+    
+            var icon_9be84193004bb654fed1c9db7d633974 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19c39f673819cfecce1fbfed38f0f20e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fee3a629cedd9a6664dc0eb78e5425e6 = $(`<div id="html_fee3a629cedd9a6664dc0eb78e5425e6" style="width: 100.0%; height: 100.0%;"><b>Grand White City Hotel</b><br>Hotel<br>Berat</div>`)[0];
+                popup_19c39f673819cfecce1fbfed38f0f20e.setContent(html_fee3a629cedd9a6664dc0eb78e5425e6);
+            
+        
+
+        marker_271be5f8270a78e804179f68c586541e.bindPopup(popup_19c39f673819cfecce1fbfed38f0f20e)
+        ;
+
+        
+    
+    
+            marker_271be5f8270a78e804179f68c586541e.bindTooltip(
+                `<div>
+                     Grand White City Hotel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_271be5f8270a78e804179f68c586541e.setIcon(icon_9be84193004bb654fed1c9db7d633974);
+            
+    
+            var marker_2dc60462075c3dd30d5987dc798203cf = L.marker(
+                [39.8595, 20.02],
+                {
+}
+            ).addTo(feature_group_fb7c753a51999078589bb3be02cd6d29);
+        
+    
+            var icon_9b64118ee75606968082e20a63d6b4b9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ff0bf8c7d29193e1db0c2364b2af2792 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f18230e3bf004f01d399ae3fee6fe12 = $(`<div id="html_6f18230e3bf004f01d399ae3fee6fe12" style="width: 100.0%; height: 100.0%;"><b>Mediterrane Hotel</b><br>Hotel<br>Saranda / Umgebung</div>`)[0];
+                popup_ff0bf8c7d29193e1db0c2364b2af2792.setContent(html_6f18230e3bf004f01d399ae3fee6fe12);
+            
+        
+
+        marker_2dc60462075c3dd30d5987dc798203cf.bindPopup(popup_ff0bf8c7d29193e1db0c2364b2af2792)
+        ;
+
+        
+    
+    
+            marker_2dc60462075c3dd30d5987dc798203cf.bindTooltip(
+                `<div>
+                     Mediterrane Hotel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2dc60462075c3dd30d5987dc798203cf.setIcon(icon_9b64118ee75606968082e20a63d6b4b9);
+            
+    
+            var marker_d84236978bc01e4a4b96734bc8bcd8fd = L.marker(
+                [40.4498, 19.4895],
+                {
+}
+            ).addTo(feature_group_fb7c753a51999078589bb3be02cd6d29);
+        
+    
+            var icon_0b31fd31b2d9dd23384d1cf98424f915 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a9dd22e2262030096cae9bdb12fe2ab2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf84addb67c8e5c0dbe089f4e6709296 = $(`<div id="html_bf84addb67c8e5c0dbe089f4e6709296" style="width: 100.0%; height: 100.0%;"><b>Kraal Hotel</b><br>Hotel<br>Vlore</div>`)[0];
+                popup_a9dd22e2262030096cae9bdb12fe2ab2.setContent(html_bf84addb67c8e5c0dbe089f4e6709296);
+            
+        
+
+        marker_d84236978bc01e4a4b96734bc8bcd8fd.bindPopup(popup_a9dd22e2262030096cae9bdb12fe2ab2)
+        ;
+
+        
+    
+    
+            marker_d84236978bc01e4a4b96734bc8bcd8fd.bindTooltip(
+                `<div>
+                     Kraal Hotel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d84236978bc01e4a4b96734bc8bcd8fd.setIcon(icon_0b31fd31b2d9dd23384d1cf98424f915);
+            
+    
+            var marker_95d742ed8acbb319f3e29b7e96a28acc = L.marker(
+                [41.29, 19.5035],
+                {
+}
+            ).addTo(feature_group_fb7c753a51999078589bb3be02cd6d29);
+        
+    
+            var icon_2b58a952af48e17780f5753ca009387d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c7117210106428ec7fed1fb84a817b3d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d9cd1751b5c4e4861066c850fb3086a = $(`<div id="html_6d9cd1751b5c4e4861066c850fb3086a" style="width: 100.0%; height: 100.0%;"><b>Zanzi Hotel</b><br>Hotel<br>Durres</div>`)[0];
+                popup_c7117210106428ec7fed1fb84a817b3d.setContent(html_6d9cd1751b5c4e4861066c850fb3086a);
+            
+        
+
+        marker_95d742ed8acbb319f3e29b7e96a28acc.bindPopup(popup_c7117210106428ec7fed1fb84a817b3d)
+        ;
+
+        
+    
+    
+            marker_95d742ed8acbb319f3e29b7e96a28acc.bindTooltip(
+                `<div>
+                     Zanzi Hotel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_95d742ed8acbb319f3e29b7e96a28acc.setIcon(icon_2b58a952af48e17780f5753ca009387d);
+            
+    
+            var marker_42d7a55d6b38456f716878b7e750ee6e = L.marker(
+                [41.3, 19.49],
+                {
+}
+            ).addTo(feature_group_fb7c753a51999078589bb3be02cd6d29);
+        
+    
+            var icon_d54b4ed35a9c0f4baa16a905970b9c5c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8a94edd48b67bc4bc6e1282f57e9df2f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0998069865d836796cd6f403f8207ae2 = $(`<div id="html_0998069865d836796cd6f403f8207ae2" style="width: 100.0%; height: 100.0%;"><b>Klaar Hotel</b><br>Hotel<br>Durres / Rückreisetag</div>`)[0];
+                popup_8a94edd48b67bc4bc6e1282f57e9df2f.setContent(html_0998069865d836796cd6f403f8207ae2);
+            
+        
+
+        marker_42d7a55d6b38456f716878b7e750ee6e.bindPopup(popup_8a94edd48b67bc4bc6e1282f57e9df2f)
+        ;
+
+        
+    
+    
+            marker_42d7a55d6b38456f716878b7e750ee6e.bindTooltip(
+                `<div>
+                     Klaar Hotel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_42d7a55d6b38456f716878b7e750ee6e.setIcon(icon_d54b4ed35a9c0f4baa16a905970b9c5c);
+            
+    
+            feature_group_fb7c753a51999078589bb3be02cd6d29.addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+        
+    
+            var feature_group_e85c8e05422a87bc28ad3f9ef345b6cb = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cc7f1099879677bff0575c7308fb9fd7 = L.marker(
+                [41.3289, 19.8186],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_daefbec5fc4806ae365e4beee2b65171 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_aede6c35ed56c5955efed1882b0c4407 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19baccc2d989b6b23eafce9ee35dbd62 = $(`<div id="html_19baccc2d989b6b23eafce9ee35dbd62" style="width: 100.0%; height: 100.0%;"><b>Skanderbeg-Platz</b><br>Sehenswürdigkeit<br>Tirana</div>`)[0];
+                popup_aede6c35ed56c5955efed1882b0c4407.setContent(html_19baccc2d989b6b23eafce9ee35dbd62);
+            
+        
+
+        marker_cc7f1099879677bff0575c7308fb9fd7.bindPopup(popup_aede6c35ed56c5955efed1882b0c4407)
+        ;
+
+        
+    
+    
+            marker_cc7f1099879677bff0575c7308fb9fd7.bindTooltip(
+                `<div>
+                     Skanderbeg-Platz
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cc7f1099879677bff0575c7308fb9fd7.setIcon(icon_daefbec5fc4806ae365e4beee2b65171);
+            
+    
+            var marker_b6bb7d8a845c41f243572b7528056018 = L.marker(
+                [41.3282, 19.8191],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_7f40b5646717e0150740e596a7d8bc59 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e82a78a42845b621157c5e023740c90c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0970aaa562ae4adc60a5b95543dbffe5 = $(`<div id="html_0970aaa562ae4adc60a5b95543dbffe5" style="width: 100.0%; height: 100.0%;"><b>Et'hem-Bey-Moschee</b><br>Sehenswürdigkeit<br>Tirana</div>`)[0];
+                popup_e82a78a42845b621157c5e023740c90c.setContent(html_0970aaa562ae4adc60a5b95543dbffe5);
+            
+        
+
+        marker_b6bb7d8a845c41f243572b7528056018.bindPopup(popup_e82a78a42845b621157c5e023740c90c)
+        ;
+
+        
+    
+    
+            marker_b6bb7d8a845c41f243572b7528056018.bindTooltip(
+                `<div>
+                     Et'hem-Bey-Moschee
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b6bb7d8a845c41f243572b7528056018.setIcon(icon_7f40b5646717e0150740e596a7d8bc59);
+            
+    
+            var marker_5fe03322c979f8a3d52f2d2da3b32dde = L.marker(
+                [41.3294, 19.8187],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_d9d8dc2b3d17c78d453e0a5d6ec53a63 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_63fda8cb32946362bf5696442a5d209e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_65d5b563470b66a7d10b1998e8a4b551 = $(`<div id="html_65d5b563470b66a7d10b1998e8a4b551" style="width: 100.0%; height: 100.0%;"><b>Historisches Nationalmuseum</b><br>Sehenswürdigkeit<br>Tirana</div>`)[0];
+                popup_63fda8cb32946362bf5696442a5d209e.setContent(html_65d5b563470b66a7d10b1998e8a4b551);
+            
+        
+
+        marker_5fe03322c979f8a3d52f2d2da3b32dde.bindPopup(popup_63fda8cb32946362bf5696442a5d209e)
+        ;
+
+        
+    
+    
+            marker_5fe03322c979f8a3d52f2d2da3b32dde.bindTooltip(
+                `<div>
+                     Historisches Nationalmuseum
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5fe03322c979f8a3d52f2d2da3b32dde.setIcon(icon_d9d8dc2b3d17c78d453e0a5d6ec53a63);
+            
+    
+            var marker_d97540854f72c45e74d0554058a37028 = L.marker(
+                [41.3256, 19.8169],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_b734dbae193f2fb6a406794ceaabc974 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9742f6b7fcbeffc298dead0ab5c0f763 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7fcf1374985d7e8699023c1061af41c0 = $(`<div id="html_7fcf1374985d7e8699023c1061af41c0" style="width: 100.0%; height: 100.0%;"><b>Auferstehungskathedrale Tirana</b><br>Sehenswürdigkeit<br>Tirana</div>`)[0];
+                popup_9742f6b7fcbeffc298dead0ab5c0f763.setContent(html_7fcf1374985d7e8699023c1061af41c0);
+            
+        
+
+        marker_d97540854f72c45e74d0554058a37028.bindPopup(popup_9742f6b7fcbeffc298dead0ab5c0f763)
+        ;
+
+        
+    
+    
+            marker_d97540854f72c45e74d0554058a37028.bindTooltip(
+                `<div>
+                     Auferstehungskathedrale Tirana
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d97540854f72c45e74d0554058a37028.setIcon(icon_b734dbae193f2fb6a406794ceaabc974);
+            
+    
+            var marker_057342b7118ad06f354c2a70a9980d12 = L.marker(
+                [40.9167, 20.7333],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_735126f4723806f238ecf8346b5a3e88 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4737ed21ebce115f2ea6f1d80def3926 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_737feee2488c3a4b989d9f4abb7a52d8 = $(`<div id="html_737feee2488c3a4b989d9f4abb7a52d8" style="width: 100.0%; height: 100.0%;"><b>Ohridsee</b><br>Sehenswürdigkeit<br>Region Pogradec</div>`)[0];
+                popup_4737ed21ebce115f2ea6f1d80def3926.setContent(html_737feee2488c3a4b989d9f4abb7a52d8);
+            
+        
+
+        marker_057342b7118ad06f354c2a70a9980d12.bindPopup(popup_4737ed21ebce115f2ea6f1d80def3926)
+        ;
+
+        
+    
+    
+            marker_057342b7118ad06f354c2a70a9980d12.bindTooltip(
+                `<div>
+                     Ohridsee
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_057342b7118ad06f354c2a70a9980d12.setIcon(icon_735126f4723806f238ecf8346b5a3e88);
+            
+    
+            var marker_ad274f69f7f595dfe333b2b7d997d15b = L.marker(
+                [40.6337, 20.588],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_07fad6108a98d02e98fee5bc0f5f43c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d855cc09254fc838cc9060e2785f62fa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5d078202c94bdb7a427c165161d70766 = $(`<div id="html_5d078202c94bdb7a427c165161d70766" style="width: 100.0%; height: 100.0%;"><b>St. Nikolaus Kirche</b><br>Sehenswürdigkeit<br>Voskopoja</div>`)[0];
+                popup_d855cc09254fc838cc9060e2785f62fa.setContent(html_5d078202c94bdb7a427c165161d70766);
+            
+        
+
+        marker_ad274f69f7f595dfe333b2b7d997d15b.bindPopup(popup_d855cc09254fc838cc9060e2785f62fa)
+        ;
+
+        
+    
+    
+            marker_ad274f69f7f595dfe333b2b7d997d15b.bindTooltip(
+                `<div>
+                     St. Nikolaus Kirche
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ad274f69f7f595dfe333b2b7d997d15b.setIcon(icon_07fad6108a98d02e98fee5bc0f5f43c9);
+            
+    
+            var marker_da34fc87ff2ad9ea9fa2800cd791c6a9 = L.marker(
+                [40.617, 20.7812],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_fefe06a433c0a42e39f4bb29f987213e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b3ce7d3dafb37ff48db043f68b45133e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9a889eb1590bcf0a9a944aa3b666bf4d = $(`<div id="html_9a889eb1590bcf0a9a944aa3b666bf4d" style="width: 100.0%; height: 100.0%;"><b>Auferstehungskathedrale Korca</b><br>Sehenswürdigkeit<br>Korca</div>`)[0];
+                popup_b3ce7d3dafb37ff48db043f68b45133e.setContent(html_9a889eb1590bcf0a9a944aa3b666bf4d);
+            
+        
+
+        marker_da34fc87ff2ad9ea9fa2800cd791c6a9.bindPopup(popup_b3ce7d3dafb37ff48db043f68b45133e)
+        ;
+
+        
+    
+    
+            marker_da34fc87ff2ad9ea9fa2800cd791c6a9.bindTooltip(
+                `<div>
+                     Auferstehungskathedrale Korca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_da34fc87ff2ad9ea9fa2800cd791c6a9.setIcon(icon_fefe06a433c0a42e39f4bb29f987213e);
+            
+    
+            var marker_b26e6b1b422e0dd519841583932669f4 = L.marker(
+                [40.9008, 20.6869],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_5530be4c6330cc147f475521a034b567 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_baec0a8dfaccf8b9ad24b4c6988a4430 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f84112da28684ffe0850b3a2281174fa = $(`<div id="html_f84112da28684ffe0850b3a2281174fa" style="width: 100.0%; height: 100.0%;"><b>Drilon-Nationalpark</b><br>Sehenswürdigkeit<br>Bei Pogradec</div>`)[0];
+                popup_baec0a8dfaccf8b9ad24b4c6988a4430.setContent(html_f84112da28684ffe0850b3a2281174fa);
+            
+        
+
+        marker_b26e6b1b422e0dd519841583932669f4.bindPopup(popup_baec0a8dfaccf8b9ad24b4c6988a4430)
+        ;
+
+        
+    
+    
+            marker_b26e6b1b422e0dd519841583932669f4.bindTooltip(
+                `<div>
+                     Drilon-Nationalpark
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b26e6b1b422e0dd519841583932669f4.setIcon(icon_5530be4c6330cc147f475521a034b567);
+            
+    
+            var marker_444630d91867639144bfaff4a4904b3c = L.marker(
+                [41.1129, 20.0829],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_ca1929a9ba4fbe443a41fadf6e9dcb16 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b52a4892ce8ca9c5c6df9ec8d0940648 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_062ac9c70fa152f04a20f3bf96a7af99 = $(`<div id="html_062ac9c70fa152f04a20f3bf96a7af99" style="width: 100.0%; height: 100.0%;"><b>Königsmoschee</b><br>Sehenswürdigkeit<br>Elbasan</div>`)[0];
+                popup_b52a4892ce8ca9c5c6df9ec8d0940648.setContent(html_062ac9c70fa152f04a20f3bf96a7af99);
+            
+        
+
+        marker_444630d91867639144bfaff4a4904b3c.bindPopup(popup_b52a4892ce8ca9c5c6df9ec8d0940648)
+        ;
+
+        
+    
+    
+            marker_444630d91867639144bfaff4a4904b3c.bindTooltip(
+                `<div>
+                     Königsmoschee
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_444630d91867639144bfaff4a4904b3c.setIcon(icon_ca1929a9ba4fbe443a41fadf6e9dcb16);
+            
+    
+            var marker_f087fa3bc976176b61573fa3a256483c = L.marker(
+                [41.1139, 20.0848],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_3313f2470a199d3a6a26da90cb93481f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1c7d268565bf7793c8f910e88e2757c0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eced96dc362e5106b33d1bc829c17d20 = $(`<div id="html_eced96dc362e5106b33d1bc829c17d20" style="width: 100.0%; height: 100.0%;"><b>Marienkirche Elbasan</b><br>Sehenswürdigkeit<br>Elbasan</div>`)[0];
+                popup_1c7d268565bf7793c8f910e88e2757c0.setContent(html_eced96dc362e5106b33d1bc829c17d20);
+            
+        
+
+        marker_f087fa3bc976176b61573fa3a256483c.bindPopup(popup_1c7d268565bf7793c8f910e88e2757c0)
+        ;
+
+        
+    
+    
+            marker_f087fa3bc976176b61573fa3a256483c.bindTooltip(
+                `<div>
+                     Marienkirche Elbasan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f087fa3bc976176b61573fa3a256483c.setIcon(icon_3313f2470a199d3a6a26da90cb93481f);
+            
+    
+            var marker_034b0026b7a4e87d2142030d7d90af30 = L.marker(
+                [40.7086, 19.9526],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_a02f3cf150def8ba457ace14b68d790a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e04efdde0b3c8d030aaa23802d835bf2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d4a51752dbe2e2cb179eae50b614b7e8 = $(`<div id="html_d4a51752dbe2e2cb179eae50b614b7e8" style="width: 100.0%; height: 100.0%;"><b>Burg Berat</b><br>Sehenswürdigkeit<br>Berat</div>`)[0];
+                popup_e04efdde0b3c8d030aaa23802d835bf2.setContent(html_d4a51752dbe2e2cb179eae50b614b7e8);
+            
+        
+
+        marker_034b0026b7a4e87d2142030d7d90af30.bindPopup(popup_e04efdde0b3c8d030aaa23802d835bf2)
+        ;
+
+        
+    
+    
+            marker_034b0026b7a4e87d2142030d7d90af30.bindTooltip(
+                `<div>
+                     Burg Berat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_034b0026b7a4e87d2142030d7d90af30.setIcon(icon_a02f3cf150def8ba457ace14b68d790a);
+            
+    
+            var marker_570b234cc195ad448b20d7f3957cd067 = L.marker(
+                [40.7089, 19.9498],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_0cd8e7b617a118bd871ec6377fe4533e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_43868d55770ecf5a994524f3b5f94c97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af4ca84a858f37ab994f7432a1a1aaad = $(`<div id="html_af4ca84a858f37ab994f7432a1a1aaad" style="width: 100.0%; height: 100.0%;"><b>Kathedrale Entschlafung</b><br>Sehenswürdigkeit<br>Berat</div>`)[0];
+                popup_43868d55770ecf5a994524f3b5f94c97.setContent(html_af4ca84a858f37ab994f7432a1a1aaad);
+            
+        
+
+        marker_570b234cc195ad448b20d7f3957cd067.bindPopup(popup_43868d55770ecf5a994524f3b5f94c97)
+        ;
+
+        
+    
+    
+            marker_570b234cc195ad448b20d7f3957cd067.bindTooltip(
+                `<div>
+                     Kathedrale Entschlafung
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_570b234cc195ad448b20d7f3957cd067.setIcon(icon_0cd8e7b617a118bd871ec6377fe4533e);
+            
+    
+            var marker_b955a0a6946e02f2dfc6d948f47688fd = L.marker(
+                [40.705, 19.9557],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_a19d13edd1fd52de6cced0a77cc60ebc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c96af7494118e02af124fe5ab62b1625 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a921303ef40daf75c2a288e1156230f5 = $(`<div id="html_a921303ef40daf75c2a288e1156230f5" style="width: 100.0%; height: 100.0%;"><b>Gorica Brücke</b><br>Sehenswürdigkeit<br>Berat</div>`)[0];
+                popup_c96af7494118e02af124fe5ab62b1625.setContent(html_a921303ef40daf75c2a288e1156230f5);
+            
+        
+
+        marker_b955a0a6946e02f2dfc6d948f47688fd.bindPopup(popup_c96af7494118e02af124fe5ab62b1625)
+        ;
+
+        
+    
+    
+            marker_b955a0a6946e02f2dfc6d948f47688fd.bindTooltip(
+                `<div>
+                     Gorica Brücke
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b955a0a6946e02f2dfc6d948f47688fd.setIcon(icon_a19d13edd1fd52de6cced0a77cc60ebc);
+            
+    
+            var marker_92e4d997c615988d9e463c10f10f0da3 = L.marker(
+                [40.0743, 20.1382],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_ed10f2f8a4b70cd9cfebf44c0aa493ec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31b060d819b007a9b9d8850408d277b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0aed2ef1595a1ad8a11cf9d1ec02c52d = $(`<div id="html_0aed2ef1595a1ad8a11cf9d1ec02c52d" style="width: 100.0%; height: 100.0%;"><b>Burg Gjirokastra</b><br>Sehenswürdigkeit<br>Gjirokastra</div>`)[0];
+                popup_31b060d819b007a9b9d8850408d277b6.setContent(html_0aed2ef1595a1ad8a11cf9d1ec02c52d);
+            
+        
+
+        marker_92e4d997c615988d9e463c10f10f0da3.bindPopup(popup_31b060d819b007a9b9d8850408d277b6)
+        ;
+
+        
+    
+    
+            marker_92e4d997c615988d9e463c10f10f0da3.bindTooltip(
+                `<div>
+                     Burg Gjirokastra
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_92e4d997c615988d9e463c10f10f0da3.setIcon(icon_ed10f2f8a4b70cd9cfebf44c0aa493ec);
+            
+    
+            var marker_63ce8f07e2dcc4357b6f432f4a41bb89 = L.marker(
+                [39.9178, 20.1875],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_3cf3cefe29b9baf3cf6db79d8f01dd40 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0becdec61cb9552eabea998bfcd58e9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7d7b7c066cae615b094f3714a4a545e = $(`<div id="html_a7d7b7c066cae615b094f3714a4a545e" style="width: 100.0%; height: 100.0%;"><b>Blue Eye</b><br>Sehenswürdigkeit<br>Bei Saranda</div>`)[0];
+                popup_0becdec61cb9552eabea998bfcd58e9f.setContent(html_a7d7b7c066cae615b094f3714a4a545e);
+            
+        
+
+        marker_63ce8f07e2dcc4357b6f432f4a41bb89.bindPopup(popup_0becdec61cb9552eabea998bfcd58e9f)
+        ;
+
+        
+    
+    
+            marker_63ce8f07e2dcc4357b6f432f4a41bb89.bindTooltip(
+                `<div>
+                     Blue Eye
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_63ce8f07e2dcc4357b6f432f4a41bb89.setIcon(icon_3cf3cefe29b9baf3cf6db79d8f01dd40);
+            
+    
+            var marker_453fad805264aa97cf648066db488e45 = L.marker(
+                [39.7467, 20.0203],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_44948f625ee8e6c8dbb104ec42ae90de = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b348e3a68770a9b154246974ed5aa9ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f39c47fc8e0433991ac083ebc2bc0b51 = $(`<div id="html_f39c47fc8e0433991ac083ebc2bc0b51" style="width: 100.0%; height: 100.0%;"><b>Butrint</b><br>Sehenswürdigkeit<br>Archäologische Stätte</div>`)[0];
+                popup_b348e3a68770a9b154246974ed5aa9ff.setContent(html_f39c47fc8e0433991ac083ebc2bc0b51);
+            
+        
+
+        marker_453fad805264aa97cf648066db488e45.bindPopup(popup_b348e3a68770a9b154246974ed5aa9ff)
+        ;
+
+        
+    
+    
+            marker_453fad805264aa97cf648066db488e45.bindTooltip(
+                `<div>
+                     Butrint
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_453fad805264aa97cf648066db488e45.setIcon(icon_44948f625ee8e6c8dbb104ec42ae90de);
+            
+    
+            var marker_663dc542fde15add4561b9263ae5c35d = L.marker(
+                [40.063, 19.7903],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_b3baca622f2f8addc9ec2aac1240c96b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d75d1f909281ed5f98268b345f00a6c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9de925bb3dc776ccdd1df54132cc37cc = $(`<div id="html_9de925bb3dc776ccdd1df54132cc37cc" style="width: 100.0%; height: 100.0%;"><b>Burg Porto Palermo</b><br>Sehenswürdigkeit<br>Porto Palermo</div>`)[0];
+                popup_d75d1f909281ed5f98268b345f00a6c6.setContent(html_9de925bb3dc776ccdd1df54132cc37cc);
+            
+        
+
+        marker_663dc542fde15add4561b9263ae5c35d.bindPopup(popup_d75d1f909281ed5f98268b345f00a6c6)
+        ;
+
+        
+    
+    
+            marker_663dc542fde15add4561b9263ae5c35d.bindTooltip(
+                `<div>
+                     Burg Porto Palermo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_663dc542fde15add4561b9263ae5c35d.setIcon(icon_b3baca622f2f8addc9ec2aac1240c96b);
+            
+    
+            var marker_190e1c7e9ed7cf7e73b54b0e3ac69b97 = L.marker(
+                [40.1011, 19.7443],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_b871a816e6f97f71cf1c39ad04c82dcd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_114e077eeabf0d52b541210b56cfb423 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e77896286d81dfeb63f0cecfc6ff0576 = $(`<div id="html_e77896286d81dfeb63f0cecfc6ff0576" style="width: 100.0%; height: 100.0%;"><b>Himare Beach</b><br>Sehenswürdigkeit<br>Himare</div>`)[0];
+                popup_114e077eeabf0d52b541210b56cfb423.setContent(html_e77896286d81dfeb63f0cecfc6ff0576);
+            
+        
+
+        marker_190e1c7e9ed7cf7e73b54b0e3ac69b97.bindPopup(popup_114e077eeabf0d52b541210b56cfb423)
+        ;
+
+        
+    
+    
+            marker_190e1c7e9ed7cf7e73b54b0e3ac69b97.bindTooltip(
+                `<div>
+                     Himare Beach
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_190e1c7e9ed7cf7e73b54b0e3ac69b97.setIcon(icon_b871a816e6f97f71cf1c39ad04c82dcd);
+            
+    
+            var marker_a89ce17045d40e402d663d0d9b381c83 = L.marker(
+                [40.2119, 19.5733],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_180dcb14cb7e95ba6e609ba9646214e5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_22a208940a37fa8328a0a03c295bbbc2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_347d3be520ba3ce88a4365b5dcd35dd1 = $(`<div id="html_347d3be520ba3ce88a4365b5dcd35dd1" style="width: 100.0%; height: 100.0%;"><b>Llogara-Pass</b><br>Sehenswürdigkeit<br>Gebirgspass</div>`)[0];
+                popup_22a208940a37fa8328a0a03c295bbbc2.setContent(html_347d3be520ba3ce88a4365b5dcd35dd1);
+            
+        
+
+        marker_a89ce17045d40e402d663d0d9b381c83.bindPopup(popup_22a208940a37fa8328a0a03c295bbbc2)
+        ;
+
+        
+    
+    
+            marker_a89ce17045d40e402d663d0d9b381c83.bindTooltip(
+                `<div>
+                     Llogara-Pass
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a89ce17045d40e402d663d0d9b381c83.setIcon(icon_180dcb14cb7e95ba6e609ba9646214e5);
+            
+    
+            var marker_e6236b21adfb7b250022e1d8cdaf49e7 = L.marker(
+                [40.5889, 19.4719],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_ab0cfa7db12598a4f878544118e93f62 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_90bcdb96c0652c9c7de5b99e5ccd5644 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bc25659af7a6dad087f37f10208a984b = $(`<div id="html_bc25659af7a6dad087f37f10208a984b" style="width: 100.0%; height: 100.0%;"><b>Apollonia</b><br>Sehenswürdigkeit<br>Bei Fier</div>`)[0];
+                popup_90bcdb96c0652c9c7de5b99e5ccd5644.setContent(html_bc25659af7a6dad087f37f10208a984b);
+            
+        
+
+        marker_e6236b21adfb7b250022e1d8cdaf49e7.bindPopup(popup_90bcdb96c0652c9c7de5b99e5ccd5644)
+        ;
+
+        
+    
+    
+            marker_e6236b21adfb7b250022e1d8cdaf49e7.bindTooltip(
+                `<div>
+                     Apollonia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e6236b21adfb7b250022e1d8cdaf49e7.setIcon(icon_ab0cfa7db12598a4f878544118e93f62);
+            
+    
+            var marker_30172f43cfb87b681743071c9c7079c5 = L.marker(
+                [41.3128, 19.4442],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_54603451676d11cbae91397b5952a12e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_977d2508ebada777fb590cfac389412c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aeaf03a88f9e2c7d8f98e3220d66c204 = $(`<div id="html_aeaf03a88f9e2c7d8f98e3220d66c204" style="width: 100.0%; height: 100.0%;"><b>Große Moschee Durres</b><br>Sehenswürdigkeit<br>Durres</div>`)[0];
+                popup_977d2508ebada777fb590cfac389412c.setContent(html_aeaf03a88f9e2c7d8f98e3220d66c204);
+            
+        
+
+        marker_30172f43cfb87b681743071c9c7079c5.bindPopup(popup_977d2508ebada777fb590cfac389412c)
+        ;
+
+        
+    
+    
+            marker_30172f43cfb87b681743071c9c7079c5.bindTooltip(
+                `<div>
+                     Große Moschee Durres
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_30172f43cfb87b681743071c9c7079c5.setIcon(icon_54603451676d11cbae91397b5952a12e);
+            
+    
+            var marker_5b5c2f882b14de993b210405f88122b9 = L.marker(
+                [41.3138, 19.4449],
+                {
+}
+            ).addTo(feature_group_e85c8e05422a87bc28ad3f9ef345b6cb);
+        
+    
+            var icon_73bce8875c20e7765bfd4ba9543a1b1f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb2746bd0c7d6483fb8690711d122ffa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52143a5f6ecab6e33310eab5ec46e221 = $(`<div id="html_52143a5f6ecab6e33310eab5ec46e221" style="width: 100.0%; height: 100.0%;"><b>Via Egnatia / Altstadtbereich</b><br>Sehenswürdigkeit<br>Durres</div>`)[0];
+                popup_fb2746bd0c7d6483fb8690711d122ffa.setContent(html_52143a5f6ecab6e33310eab5ec46e221);
+            
+        
+
+        marker_5b5c2f882b14de993b210405f88122b9.bindPopup(popup_fb2746bd0c7d6483fb8690711d122ffa)
+        ;
+
+        
+    
+    
+            marker_5b5c2f882b14de993b210405f88122b9.bindTooltip(
+                `<div>
+                     Via Egnatia / Altstadtbereich
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5b5c2f882b14de993b210405f88122b9.setIcon(icon_73bce8875c20e7765bfd4ba9543a1b1f);
+            
+    
+            feature_group_e85c8e05422a87bc28ad3f9ef345b6cb.addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+        
+    
+            var layer_control_c7dbdd21366fb757872b1ec3f27e51cb_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_c42cd62ae0e1e25e76562b065c850eae,
+                    "CartoDB Voyager" : tile_layer_e19cc8a3f1de9488b18216d4ef020e38,
+                },
+                overlays :  {
+                    "Route" : feature_group_e6f4b79a7e0847fd66ecb57c4ed535df,
+                    "Orte" : feature_group_54a51e3eae716a483049ddac0635f996,
+                    "Hotels" : feature_group_fb7c753a51999078589bb3be02cd6d29,
+                    "Sehensw\u00fcrdigkeiten" : feature_group_e85c8e05422a87bc28ad3f9ef345b6cb,
+                },
+            };
+            let layer_control_c7dbdd21366fb757872b1ec3f27e51cb = L.control.layers(
+                layer_control_c7dbdd21366fb757872b1ec3f27e51cb_layers.base_layers,
+                layer_control_c7dbdd21366fb757872b1ec3f27e51cb_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_dc9b597866c6eb51306451cf3e484cd2);
+
+        
+</script>
+</html>
